@@ -8,7 +8,7 @@
   \*****************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/wall-tally-block","version":"0.1.0","title":"Wall Tally Block","category":"widgets","description":"Displays days until or days since a particular event.","example":{},"attributes":{"targetDate":{"type":"string"},"leadingText":{"type":"string"},"trailingText":{"type":"string"}},"supports":{"html":false,"color":{"background":true,"text":true},"typography":{"fontSize":true}},"textdomain":"wall-tally-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/wall-tally-block","version":"0.1.1","title":"Wall Tally Block","category":"widgets","description":"Displays days until or days since a particular event.","example":{},"attributes":{"targetDate":{"type":"string"},"leadingText":{"type":"string"},"trailingText":{"type":"string"}},"supports":{"html":false,"color":{"background":true,"text":true},"typography":{"fontSize":true}},"textdomain":"wall-tally-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }),
 

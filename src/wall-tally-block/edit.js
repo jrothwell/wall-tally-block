@@ -82,8 +82,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<span class="leading-text">{ leadingText }</span>
 				<br />
 				<span class="days-row">
-					<span class="days-counter">{ dayDifference }</span>
-					&nbsp;days
+					<span class="days-counter">{ dayDifference }</span>&nbsp;days
 				</span>
 				<br />
 				<span class="trailing-text">{ trailingText }</span>

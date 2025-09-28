@@ -13,8 +13,7 @@ $dayDifference = $otherDate->diff($today)->days;
 		<br />
 	</span>
 	<span class="days-row">
-		<span class="days-counter"><?php echo $dayDifference; ?></span>&nbsp;
-		days<br />
+		<span class="days-counter"><?php echo $dayDifference; ?></span>&nbsp;days<br />
 	</span>
 	<span class="trailing-text">
 		<?php echo esc_html($attributes['trailingText']) ?>

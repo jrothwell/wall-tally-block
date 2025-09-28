@@ -2,7 +2,7 @@
 Contributors:      Jonathan Rothwell
 Tags:              block
 Tested up to:      6.7
-Stable tag:        0.1.0
+Stable tag:        0.1.1
 License:           MIT
 
 A block to display the number of days since a specific event, like a stereotypical tally on a prisoner's wall.
@@ -37,6 +37,9 @@ The Wall Tally Block is something I wrote for a very specific use case and as su
 2. What the blocks look like in the block editor.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fix an extra space flying around that shouldn't be there.
 
 = 0.1.0 =
 * Initial Release
