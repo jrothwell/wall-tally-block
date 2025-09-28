@@ -1,0 +1,24 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-create-block-wall-tally-block {
+	padding: 2px;
+	text-align: center;
+
+	> .leading-text, .trailing-text {
+		text-transform: uppercase;
+	}
+
+	> .days-row {
+		font-size: xxx-large;
+		text-transform: uppercase;
+
+		> .days-counter {
+			font-weight: 900;
+		}
+	}
+}
