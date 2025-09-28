@@ -12,7 +12,7 @@
   text-align: center;
 }
 .wp-block-create-block-wall-tally-block > .leading-text, .wp-block-create-block-wall-tally-block .trailing-text {
-  text-transform: uppercase;
+  font-weight: 500;
 }
 .wp-block-create-block-wall-tally-block > .days-row {
   font-size: xxx-large;
