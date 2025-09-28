@@ -8,7 +8,7 @@
 	"description": "Displays days until or days since a particular event.",
 	"example": {},
 	"attributes": {
-		"startDate": {
+		"targetDate": {
 			"type": "string"
 		},
 		"leadingText": {

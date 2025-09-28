@@ -4,7 +4,7 @@
  */
 
 $today = new DateTimeImmutable();
-$otherDate = new DateTimeImmutable($attributes['startDate']);
+$otherDate = new DateTimeImmutable($attributes['targetDate']);
 $dayDifference = $otherDate->diff($today)->days;
 ?>
 <p <?php echo get_block_wrapper_attributes(); ?>>

@@ -31,14 +31,13 @@ import './editor.scss';
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { startDate, leadingText, trailingText } = attributes;
+	const { targetDate, leadingText, trailingText } = attributes;
 
 	console.log("Today: " + new Date().toUTCString())
-	console.log("Other date: " + startDate)
-	console.log("Diff function: " + humanTimeDiff)
+	console.log("Other date: " + targetDate)
 
 
-	let startMoment = moment(startDate)
+	let startMoment = moment(targetDate)
 	let dayDifference = Math.abs(startMoment.diff(moment(), 'days'))
 
 	console.log("Day difference: " + dayDifference)
@@ -61,11 +60,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 
 					<DateTimePicker
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						currentDate={ startDate || new Date() }
+						currentDate={ targetDate || new Date() }
 						onChange={ (newDate) =>
-							setAttributes( { startDate: newDate })
+							setAttributes( { targetDate: newDate })
 						}
 						is12Hour={ false }
 					/>
@@ -81,6 +78,10 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { trailingText: value } )
 						}
 					/>
+
+					<p>
+						<strong>Notice:</strong> The block will always display a positive integer and the text will not automatically change if the target date changes from start to future (or vice versa.) Use with caution if you plan to use it for countdowns.
+					</p>
 
 				</PanelBody>
 

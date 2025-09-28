@@ -8,7 +8,7 @@
   \*****************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/wall-tally-block","version":"0.1.0","title":"Wall Tally Block","category":"widgets","description":"Displays days until or days since a particular event.","example":{},"attributes":{"startDate":{"type":"string"},"leadingText":{"type":"string"},"trailingText":{"type":"string"}},"supports":{"html":false,"color":{"background":true,"text":true},"typography":{"fontSize":true}},"textdomain":"wall-tally-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/wall-tally-block","version":"0.1.0","title":"Wall Tally Block","category":"widgets","description":"Displays days until or days since a particular event.","example":{},"attributes":{"targetDate":{"type":"string"},"leadingText":{"type":"string"},"trailingText":{"type":"string"}},"supports":{"html":false,"color":{"background":true,"text":true},"typography":{"fontSize":true}},"textdomain":"wall-tally-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -69,14 +69,13 @@ function Edit({
   setAttributes
 }) {
   const {
-    startDate,
+    targetDate,
     leadingText,
     trailingText
   } = attributes;
   console.log("Today: " + new Date().toUTCString());
-  console.log("Other date: " + startDate);
-  console.log("Diff function: " + humanTimeDiff);
-  let startMoment = moment(startDate);
+  console.log("Other date: " + targetDate);
+  let startMoment = moment(targetDate);
   let dayDifference = Math.abs(startMoment.diff(moment(), 'days'));
   console.log("Day difference: " + dayDifference);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
@@ -92,11 +91,9 @@ function Edit({
             leadingText: value
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.DateTimePicker, {
-          __nextHasNoMarginBottom: true,
-          __next40pxDefaultSize: true,
-          currentDate: startDate || new Date(),
+          currentDate: targetDate || new Date(),
           onChange: newDate => setAttributes({
-            startDate: newDate
+            targetDate: newDate
           }),
           is12Hour: false
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
@@ -107,6 +104,10 @@ function Edit({
           onChange: value => setAttributes({
             trailingText: value
           })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+            children: "Notice:"
+          }), " The block will always display a positive integer and the text will not automatically change if the target date changes from start to future (or vice versa.) Use with caution if you plan to use it for countdowns."]
         })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {

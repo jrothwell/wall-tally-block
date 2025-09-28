@@ -13,7 +13,7 @@ return array(
 			
 		),
 		'attributes' => array(
-			'startDate' => array(
+			'targetDate' => array(
 				'type' => 'string'
 			),
 			'leadingText' => array(
