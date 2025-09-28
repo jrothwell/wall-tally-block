@@ -1,55 +1,44 @@
 === Wall Tally Block ===
-Contributors:      The WordPress Contributors
+Contributors:      Jonathan Rothwell
 Tags:              block
 Tested up to:      6.7
 Stable tag:        0.1.0
-License:           GPL-2.0-or-later
-License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+License:           MIT
 
-Example block scaffolded with Create Block tool.
+A block to display the number of days since a specific event, like a stereotypical tally on a prisoner's wall.
 
 == Description ==
 
-This is the long description. No limit, and you can use Markdown (as well as in the following sections).
-
-For backwards compatibility, if this section is missing, the full length of the short description will be used, and
-Markdown parsed.
+This should be primarily used for cases where you want to display the number of days since some event, e.g. "X days since downstairs toilets were closed 'temporarily'"; "we have been waiting Y days for our deliveries to arrive".
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-
-e.g.
-
 1. Upload the plugin files to the `/wp-content/plugins/wall-tally-block` directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the 'Plugins' screen in WordPress
+1. Activate through the 'Plugins' screen in WordPress.
 
 
 == Frequently Asked Questions ==
 
-= A question that someone might have =
+= Can I use this as a countdown timer? =
 
-An answer to that question.
+Possibly. However, be warned that the block will only show a positive integer, and currently has no means to dynamically change between 'until' or 'since.' So only use it for a future event if you're **really** sure you're going to change it on the day it reaches 0.
 
-= What about foo bar? =
+= Does it update automatically, i.e. if someone keeps the page open over several days, will the counter increase? =
+No. The number of days between now and the target date are calculated at render time in PHP.
 
-Answer to foo bar dilemma.
+In practice, if someone uses it on a phone browser or similar, the page will likely be ejected from RAM or the cache and reloaded if they return after more than a day.
+
+= Why doesn't it support [my favourite feature] that other countdown/count-up plugins do? =
+The Wall Tally Block is something I wrote for a very specific use case and as such is extremely minimalist—it is also my first time writing any PHP in well over ten years. You are, of course, welcome to fork it and tweak it to your heart's content for your preferred use case.
 
 == Screenshots ==
 
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
+1. What a rendered output looks like.
+2. What the blocks look like in the block editor.
 
 == Changelog ==
 
 = 0.1.0 =
-* Release
-
-== Arbitrary section ==
-
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.
+* Initial Release
+    * Supports the English language only and does **not** support multilanguage.
+	* Requires the use of both the leading and trailing text not to produce spurious newlines.
